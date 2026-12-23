@@ -11,6 +11,11 @@ node_modules
 dist
 dist-ssr
 *.local
+src/components/flags
+src/components/optimized-flags
+package-lock.json
+public/
+DS_Store
 
 # Editor directories and files
 .vscode/*

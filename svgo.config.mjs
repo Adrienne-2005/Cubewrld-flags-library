@@ -1,38 +1,22 @@
 export default {
   multipass: true,
-
-  js2svg: {
-    pretty: false
-  },
-
+  js2svg: { pretty: false },
   plugins: [
-    'removeComments',
-    'removeMetadata',
-    'removeEditorsNSData',
-    'sortAttrs',
     {
-      name: 'convertPathData',
+      name: 'preset-default',
       params: {
-        floatPrecision: 6
-      }
+        floatPrecision: 2,
+      },
     },
-    {
-      name: 'cleanupNumericValues',
-      params: {
-        floatPrecision: 6,
-        leadingZero: true,
-        defaultPx: false,
-        convertToPx: false
-      }
-    },
-    'minifyStyles',
+    'convertStyleToAttrs',
+    'reusePaths',
     {
       name: 'prefixIds',
       params: {
         delim: '-',
         prefixIds: true,
-        prefixClassNames: true
-      }
-    }
-  ]
+        prefixClassNames: true,
+      },
+    },
+  ],
 };
