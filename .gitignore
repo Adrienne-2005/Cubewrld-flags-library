@@ -11,8 +11,7 @@ node_modules
 dist
 dist-ssr
 *.local
-src/components/flags
-src/components/optimized-flags
+src/assets/
 package-lock.json
 public/
 DS_Store

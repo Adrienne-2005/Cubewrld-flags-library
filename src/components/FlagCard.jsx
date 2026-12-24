@@ -16,16 +16,22 @@ export default function FlagCard({ name, svg }) {
     }, 1000);
   }
   return (
-    <article className="flag-card">
-      <div
-        className="flag-image"
-        style={{ lineHeight: 0 }}
-        dangerouslySetInnerHTML={{ __html: svg }}
-      />
-      {/* <button type="button" onClick={downloadSVG}>
-        Download SVG
-      </button>
-      <h2>{name}</h2> */}
-    </article>
+    <div className="grid md:grid-cols-2 m-5 shadow-md rounded-2xl overflow-hidden">
+      <div className="leading-0 rounded-2xl overflow-hidden cursor-pointer" dangerouslySetInnerHTML={{ __html: svg }}/>
+
+      <div className="py-[4%] px-[6%]">
+        <h2 className="text-xl font-bold">{name}</h2>
+        <p className="text-sm text-stone-600">Country</p>
+
+        <div className="flex flex-row-reverse gap-5">
+          <button type="button" onClick={downloadSVG} className=" cursor-pointer">
+            <i className="fa-solid fa-download" />
+          </button>
+          <button>
+            <i className="fa-solid fa-code" />
+          </button>
+        </div>
+      </div>
+    </div>
   );
 }

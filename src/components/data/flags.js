@@ -1,4 +1,4 @@
-const flags = import.meta.glob('../optimized-flags/*.svg', {
+const flags = import.meta.glob('../../assets/optimized-flags/2x1/*.svg', {
   query: '?raw',
   import: 'default',
   eager: true

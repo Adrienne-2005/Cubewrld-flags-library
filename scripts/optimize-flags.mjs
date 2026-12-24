@@ -6,10 +6,9 @@ import config from '../svgo.config.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-const inputDir = path.resolve(__dirname, '../src/components/flags');
-const outputDir = path.resolve(__dirname, '../src/components/optimized-flags');
-
+const ratio = process.argv[2] || '2x1';
+const inputDir = path.resolve(__dirname, `../src/assets/raw-flags/${ratio}`);
+const outputDir = path.resolve(__dirname, `../src/assets/optimized-flags/${ratio}`);
 const files = await fs.readdir(inputDir);
 
 const htmlFiles = files.filter(function (file) {

@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@plugin "tailwind-clamp" {
+  /* Default target width from 320px-2560px */
+  minSize: 20rem;
+  maxSize: 160rem;
+}

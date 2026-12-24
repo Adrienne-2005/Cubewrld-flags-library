@@ -5,6 +5,7 @@ import countries from './components/data/flags.js';
 export default function App() {
   return (
     <>  
+      
       <main className="flag-container">
         {countries
           .map(country => (
