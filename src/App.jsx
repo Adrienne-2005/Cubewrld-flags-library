@@ -7,16 +7,18 @@ import Selector from './components/Selector.jsx';
 export default function App() {
   const [ratio, setRatio] = useState('2x1');
   const [search, setSearch] = useState('');
+  const [continent, setContinent] = useState('all');
   const filteredCountries = countries.filter(function (country) {
     return country.ratio === ratio &&
-      country.name.toLowerCase().includes(search.trim().toLowerCase());
+      country.name.toLowerCase().includes(search.trim().toLowerCase()) &&
+      (continent === 'all' || country.continent === continent);
   });
   return (
     <>
       <main className="">
         <nav className='w-full sticky items-center px-[5%] py-5 flex flex-row'>
           <div className='flex-1'><SearchBar search={search} setSearch={setSearch} /></div>
-          <div className='flex-1'><Selector ratio={ratio} setRatio={setRatio} /></div>
+          <div className='flex-1'><Selector ratio={ratio} setRatio={setRatio} continent={continent} setContinent={setContinent} /></div>
         </nav>
 
         <hr className='mx-[4%] text-gray-400' />

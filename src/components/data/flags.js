@@ -1,3 +1,5 @@
+import dataCountryFlags from './constants/dataCountryFlags.js';
+
 const flags = import.meta.glob('../../assets/optimized-flags/*/*.svg', {
   query: '?raw',
   import: 'default',
@@ -18,6 +20,7 @@ const countries = entries.map(function ([path, svg]) {
     id: id,
     name: name,
     ratio: ratio,
+    continent: dataCountryFlags[id]?.continent || 'unknown',
     svg: svg
   };
 });

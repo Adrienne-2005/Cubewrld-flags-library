@@ -15,6 +15,7 @@ src/assets/
 package-lock.json
 public/
 DS_Store
+commands.txt
 
 # Editor directories and files
 .vscode/*

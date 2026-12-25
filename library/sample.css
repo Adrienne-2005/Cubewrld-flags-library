@@ -1,0 +1,53 @@
+flag {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  aspect-ratio: 3 / 2;
+  vertical-align: middle;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+flag[class~="2x1"] {
+  aspect-ratio: 2 / 1;
+}
+
+flag[class~="3x2"] {
+  aspect-ratio: 3 / 2;
+}
+
+flag.square,
+flag.circle {
+  aspect-ratio: 1 / 1;
+}
+
+flag.circle {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+flag.philippines {
+  aspect-ratio: 2 / 1;
+  background-image: url('../src/assets/optimized-flags/2x1/philippines.svg');
+}
+
+flag.square.switzerland {
+  background-image: url('../src/assets/optimized-flags/square/switzerland.svg');
+}
+
+flag[class~="2x1"].france {
+  background-image: url('../src/assets/optimized-flags/2x1/france.svg');
+}
+
+flag[class~="3x2"].france {
+  background-image: url('../src/assets/optimized-flags/3x2/france.svg');
+}
+
+flag.square.france {
+  background-image: url('../src/assets/optimized-flags/square/france.svg');
+}
+
+flag.circle.france {
+  background-image: url('../src/assets/optimized-flags/circle/france.svg');
+}
