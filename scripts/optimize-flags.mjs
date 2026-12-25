@@ -24,7 +24,7 @@ let processedFlags = 0;
 for (const file of htmlFiles) {
   const filePath = path.join(inputDir, file);
   const html = await fs.readFile(filePath, 'utf8');
-  const svgMatch = html.match(/<svg\b[^>]*>[\s\S]*?<\/svg>/i);
+  const svgMatch = html.match(/<svg\b[^>]*>[\s\S]*<\/svg>/i);
 
   if (!svgMatch) {
     console.warn(`Skipped: ${file} — No SVG found`);

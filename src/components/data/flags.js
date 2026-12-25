@@ -1,4 +1,4 @@
-const flags = import.meta.glob('../../assets/optimized-flags/2x1/*.svg', {
+const flags = import.meta.glob('../../assets/optimized-flags/*/*.svg', {
   query: '?raw',
   import: 'default',
   eager: true
@@ -8,20 +8,20 @@ const entries = Object.entries(flags);
 
 const countries = entries.map(function ([path, svg]) {
   const id = path.split('/').pop().replace('.svg', '');
+  const ratio = path.split('/').at(-2);
 
-  const name = id
-    .replace(/[-_]/g, ' ')
-    .replace(/\b\w/g, function (char) {
-      return char.toUpperCase();
-    });
+  const name = id.replace(/[-_]/g, ' ').replace(/\b\w/g, function (char) {
+    return char.toUpperCase();
+  });
 
   return {
     id: id,
     name: name,
+    ratio: ratio,
     svg: svg
   };
 });
-
+console.table(countries);
 countries.sort(function (a, b) {
   return a.name.localeCompare(b.name);
 });

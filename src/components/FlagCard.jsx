@@ -16,7 +16,7 @@ export default function FlagCard({ name, svg }) {
     }, 1000);
   }
   return (
-    <div className="grid md:grid-cols-2 m-5 shadow-md rounded-2xl overflow-hidden">
+    <div className="shadow-md rounded-2xl overflow-hidden">
       <div className="leading-0 rounded-2xl overflow-hidden cursor-pointer" dangerouslySetInnerHTML={{ __html: svg }}/>
 
       <div className="py-[4%] px-[6%]">
