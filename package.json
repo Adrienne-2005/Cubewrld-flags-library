@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "optimize:flags": "node scripts/optimize-flags.mjs",
+    "optimize:all": "npm run optimize:flags -- 2x1 && npm run optimize:flags -- 3x2 && npm run optimize:flags -- square && npm run optimize:flags -- circle",
     "predev": "npm run optimize:flags",
     "dev": "vite",
     "prebuild": "npm run optimize:flags",

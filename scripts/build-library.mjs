@@ -1,3 +1,8 @@
+// !NOTE:
+// In const excludedFlags = new Set([]);
+// This will serves as the reserve once the flag needs to be archived
+// or excluding in the library set :)
+
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,9 +14,20 @@ const flagsDir = path.resolve(__dirname, '../src/assets/optimized-flags');
 const outputDir = path.resolve(__dirname, '../dist-library');
 const outputFlagsDir = path.join(outputDir, 'flags');
 
+const excludedFlags = new Set([]);
+
 await fs.mkdir(outputDir, { recursive: true });
+
+await fs.rm(outputFlagsDir, {
+  recursive: true,
+  force: true
+});
+
 await fs.cp(flagsDir, outputFlagsDir, {
-  recursive: true
+  recursive: true,
+  filter: function (src) {
+    return !excludedFlags.has(path.basename(src, '.svg'));
+  }
 });
 
 const baseCSS = await fs.readFile(
@@ -22,7 +38,18 @@ const generatedCSS = await fs.readFile(
   path.join(sourceDir, 'flags.generated.css'), 'utf8'
 );
 
-const updatedCSS = generatedCSS.replaceAll(
+const filteredCSS = generatedCSS.replace(
+  /[^{}]+\{[^{}]*\}/g,
+  function (rule) {
+    const excluded = [...excludedFlags].some(function (flag) {
+      return rule.includes(`/${flag}.svg`);
+    });
+
+    return excluded ? '' : rule;
+  }
+);
+
+const updatedCSS = filteredCSS.replaceAll(
   '../src/assets/optimized-flags/', './flags/'
 );
 
