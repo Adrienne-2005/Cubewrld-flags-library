@@ -1,13 +1,4 @@
-flag.flag-xs  { font-size: 0.75em; }
-flag.flag-sm  { font-size: 0.875em; }
-flag.flag-lg  { font-size: 1.25em; }
-flag.flag-xl  { font-size: 1.5em; }
-flag.flag-2x  { font-size: 2em; }
-flag.flag-3x  { font-size: 3em; }
-flag.flag-4x  { font-size: 4em; }
-flag.flag-5x  { font-size: 5em; }
-
-flag {
+:is(flag, .flag) {
   display: inline-block;
   height: 1em;
   width: auto;
@@ -18,20 +9,52 @@ flag {
   background-repeat: no-repeat;
 }
 
-flag[class~="2x1"] {
+:is(flag, .flag)[class~="2x1"] {
   aspect-ratio: 2 / 1;
 }
 
-flag[class~="3x2"] {
+:is(flag, .flag)[class~="3x2"] {
   aspect-ratio: 3 / 2;
 }
 
-flag.square,
-flag.circle {
+:is(flag, .flag).square,
+:is(flag, .flag).circle {
   aspect-ratio: 1 / 1;
 }
 
-flag.circle {
+:is(flag, .flag).circle {
   border-radius: 50%;
   overflow: hidden;
+}
+
+:is(flag, .flag).flag-xs {
+  font-size: 0.75em;
+}
+
+:is(flag, .flag).flag-sm {
+  font-size: 0.875em;
+}
+
+:is(flag, .flag).flag-lg {
+  font-size: 1.25em;
+}
+
+:is(flag, .flag).flag-xl {
+  font-size: 1.5em;
+}
+
+:is(flag, .flag).flag-2x {
+  font-size: 2em;
+}
+
+:is(flag, .flag).flag-3x {
+  font-size: 3em;
+}
+
+:is(flag, .flag).flag-4x {
+  font-size: 4em;
+}
+
+:is(flag, .flag).flag-5x {
+  font-size: 5em;
 }

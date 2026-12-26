@@ -18,6 +18,8 @@ package-lock.json
 public/
 DS_Store
 commands.txt
+info.txt
+archive/
 
 # Editor directories and files
 .vscode/*

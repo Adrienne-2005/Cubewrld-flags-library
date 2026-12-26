@@ -18,7 +18,7 @@ for (const shape of shapes) {
 
   for (const file of svgFiles) {
     const flagName = path.parse(file).name;
-    const selector = `flag[class~="${shape}"].${flagName}`;
+    const selector = `:is(flag, .flag)[class~="${shape}"].${flagName}`;
     const imagePath = `../src/assets/optimized-flags/${shape}/${file}`;
     const rule = `${selector} {
     background-image: url('${imagePath}');

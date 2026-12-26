@@ -20,13 +20,15 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
     { value: 'antarctica', label: 'Antarctica' }
   ];
 
-  useEffect (function sortClick(event) {
-    if (sort.current && !sort.current.contains(event.target)) {
-      setOpen(false);
+  useEffect(function () {
+    function sortClick(event) {
+      if (sort.current && !sort.current.contains(event.target)) {
+        setOpen(false);
+      }
     }
 
     document.addEventListener('mousedown', sortClick);
-    return function() {
+    return function () {
       document.removeEventListener("mousedown", sortClick);
     };
   }, []);
@@ -48,7 +50,7 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
 
         <button type="button" className="border rounded-md p-2 mx-2 font-bold"
           onClick={() => setOpen((prev) => !prev)} aria-expanded={isOpen}>
-          <i class="fa-solid fa-list" />
+          <i className="fa-solid fa-list" />
         </button>
         {isOpen && (
           <div className='py-5 px-7 mt-15 justify-start absolute bg-white border rounded-md'>
