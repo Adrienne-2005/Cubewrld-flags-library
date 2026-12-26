@@ -1,3 +1,12 @@
+flag.flag-xs  { font-size: 0.75em; }
+flag.flag-sm  { font-size: 0.875em; }
+flag.flag-lg  { font-size: 1.25em; }
+flag.flag-xl  { font-size: 1.5em; }
+flag.flag-2x  { font-size: 2em; }
+flag.flag-3x  { font-size: 3em; }
+flag.flag-4x  { font-size: 4em; }
+flag.flag-5x  { font-size: 5em; }
+
 flag {
   display: inline-block;
   height: 1em;
@@ -25,29 +34,4 @@ flag.circle {
 flag.circle {
   border-radius: 50%;
   overflow: hidden;
-}
-
-flag.philippines {
-  aspect-ratio: 2 / 1;
-  background-image: url('../src/assets/optimized-flags/2x1/philippines.svg');
-}
-
-flag.square.switzerland {
-  background-image: url('../src/assets/optimized-flags/square/switzerland.svg');
-}
-
-flag[class~="2x1"].france {
-  background-image: url('../src/assets/optimized-flags/2x1/france.svg');
-}
-
-flag[class~="3x2"].france {
-  background-image: url('../src/assets/optimized-flags/3x2/france.svg');
-}
-
-flag.square.france {
-  background-image: url('../src/assets/optimized-flags/square/france.svg');
-}
-
-flag.circle.france {
-  background-image: url('../src/assets/optimized-flags/circle/france.svg');
 }
