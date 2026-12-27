@@ -1,23 +1,52 @@
-export default function FlagCard({ name, svg }) {
-  function downloadSVG() {
-    const blob = new Blob([svg], {
-      type: 'image/svg+xml;charset=utf-8'
-    });
+import { useState } from 'react';
 
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
+export default function FlagCard({ id, name, svg, ratio }) {
+  const [copied, setCopied] = useState(false);
 
-    link.href = url;
-    link.download = `${name.toLowerCase().replace(/\s+/g, '-')}.svg`;
-    link.click();
+  async function downloadSVG() {
+    try {
+      const response = await fetch(svg);
 
-    setTimeout(function () {
-      URL.revokeObjectURL(url);
-    }, 1000);
+      if (!response.ok) {
+        throw new Error('Failed to fetch SVG');
+      }
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+
+      link.href = url;
+      link.download = `${id}.svg`;
+      link.click();
+
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    } catch (error) {
+      console.error('Failed to download SVG:', error);
+    }
   }
+
+  async function copyHTML() {
+    const html = `<flag class="${ratio} ${id}"></flag>`;
+
+    try {
+      await navigator.clipboard.writeText(html);
+      setCopied(true);
+
+      setTimeout(function () {
+        setCopied(false);
+      }, 2000);
+    } catch (error) {
+      console.error('Failed to copy HTML:', error);
+    }
+  }
+
   return (
     <div className="shadow-md rounded-2xl overflow-hidden">
-      <div className="leading-0 rounded-2xl overflow-hidden cursor-pointer" dangerouslySetInnerHTML={{ __html: svg }}/>
+      <div className="leading-0 rounded-2xl overflow-hidden cursor-pointer">
+        <img src={svg} alt={`Flag of ${name}`} loading="lazy" decoding="async" className="w-full h-auto block" width={ratio === '2x1' ? 1200 : ratio === '3x2' ? 900 : 600} height={600} />
+      </div>
 
       <div className="py-[4%] px-[6%]">
         <h2 className="text-xl font-bold">{name}</h2>
@@ -27,8 +56,14 @@ export default function FlagCard({ name, svg }) {
           <button type="button" onClick={downloadSVG} className=" cursor-pointer">
             <i className="fa-solid fa-download" />
           </button>
-          <button>
-            <i className="fa-solid fa-code" />
+
+          <button type="button" onClick={copyHTML} className="cursor-pointer relative" aria-label={copied ? 'Copied!' : 'Copy HTML'}>
+            <i className={copied ? 'fa-solid fa-check text-green-600' : 'fa-solid fa-code'} />
+            {copied && (
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+                Copied!
+              </span>
+            )}
           </button>
         </div>
       </div>

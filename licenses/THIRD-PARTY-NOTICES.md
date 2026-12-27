@@ -216,7 +216,3 @@ Source declarations are recorded below; they do not constitute legal clearance. 
 | Yemen | Nightstallion and other contributors | [Source](<https\://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg>) | [Public Domain](<https\://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg#Summary>) |
 | Zambia | Tobias Jakobs, Zscout370 | [Source](<https\://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg>) | [Public Domain](<https\://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg#Summary>) |
 | Zimbabwe | Madden | [Source](<https\://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg>) | [Public Domain](<https\://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg#Summary>) |
-
-## Archived versions
-
-Earlier versions of Cameroon, Syria and Togo are not part of the replacement attribution register. Retain their old source and license records with any archived artwork. Do not redistribute old versions as MIT-licensed by virtue of the new replacements.

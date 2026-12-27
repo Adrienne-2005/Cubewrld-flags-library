@@ -33,8 +33,10 @@ export default function App() {
             {filteredCountries.map(country => (
               <FlagCard
                 key={country.id}
+                id={country.id}
                 name={country.name}
                 svg={country.svg}
+                ratio={country.ratio}
               />
             ))
             }
