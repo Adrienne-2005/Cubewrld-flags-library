@@ -12,7 +12,7 @@ const __dirname = path.dirname(__filename);
 const sourceDir = path.resolve(__dirname, '../library');
 const flagsDir = path.resolve(__dirname, '../src/assets/optimized-flags');
 const outputDir = path.resolve(__dirname, '../dist-library');
-const outputFlagsDir = path.join(outputDir, 'flags');
+const outputFlagsDir = path.join(outputDir, 'cubewrld');
 
 const excludedFlags = new Set([]);
 
@@ -50,13 +50,13 @@ const filteredCSS = generatedCSS.replace(
 );
 
 const updatedCSS = filteredCSS.replaceAll(
-  '../src/assets/optimized-flags/', './flags/'
+  '../src/assets/optimized-flags/', './cubewrld/'
 );
 
 const finalCSS = `${baseCSS}\n\n${updatedCSS}`;
 
 await fs.writeFile(
-  path.join(outputDir, 'flags.css'),
+  path.join(outputDir, 'cubewrld.css'),
   finalCSS,
   'utf8'
 );

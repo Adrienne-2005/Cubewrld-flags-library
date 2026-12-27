@@ -28,7 +28,12 @@ export default function FlagCard({ id, name, svg, ratio }) {
   }
 
   async function copyHTML() {
-    const html = `<flag class="${ratio} ${id}"></flag>`;
+    const shapeAliases = {
+      '2x1': 'long',
+      '3x2': 'rect'
+    };
+    const shape = shapeAliases[ratio] || ratio;
+    const html = `<flag class="${shape} ${id}"></flag>`;
 
     try {
       await navigator.clipboard.writeText(html);

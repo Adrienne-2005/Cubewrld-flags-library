@@ -1,7 +1,7 @@
 # CubeWrld
 
 CubeWrld is a lightweight, CSS-based SVG flag library featuring
-192 national flags in four different shapes: 2:1, 3:2, square,
+193 national flags in four different shapes: long, rect, square,
 and circle.
 
 Designed for simplicity, flexibility, and easy integration,
@@ -17,7 +17,7 @@ user interfaces.
 
 - 193 national flags.
 - 772 SVG flag assets.
-- Four flag shapes: 2:1, 3:2, square, and circle.
+- Four flag shapes: long, rect, square, and circle.
 - Scalable vector graphics.
 - CSS-based flag rendering.
 - Built-in flag sizing utilities.
@@ -57,7 +57,7 @@ on the release version and bundler configuration.
 
 ### Using npm
 
-Once CubeWrld is published to npm, install it using:
+Install CubeWrld from npm using:
 
 ```bash
 npm install cubewrld
@@ -72,21 +72,57 @@ import 'cubewrld';
 Alternatively, import the stylesheet explicitly:
 
 ```javascript
-import 'cubewrld/flags.css';
+import 'cubewrld/cubewrld.css';
 ```
 
 ### Manual Installation
 
 1. Obtain the CubeWrld distribution files.
-2. Copy the `flags.css` file and the `flags` folder into your project.
+2. Copy the `cubewrld.css` file and the `cubewrld` folder into your project.
 3. Link the stylesheet in your HTML document.
 
 ```html
-<link rel="stylesheet" href="./flags.css">
+<link rel="stylesheet" href="./cubewrld.css">
 ```
 
-Keep the `flags` folder in the same directory as `flags.css`
+Keep the `cubewrld` folder in the same directory as `cubewrld.css`
 to ensure that the SVG assets load correctly.
+
+## Migrating to v0.2.0
+
+Version 0.2.0 introduces breaking changes to flag shape
+classes and distribution file names.
+
+| Previous (v0.1.x) | Current (v0.2.0) |
+| --- | --- |
+| `2x1` | `long` |
+| `3x2` | `rect` |
+| `flags.css` | `cubewrld.css` |
+| `flags/` | `cubewrld/` |
+| `cubewrld/flags.css` | `cubewrld/cubewrld.css` |
+
+The `square` and `circle` classes, country identifiers,
+and sizing utilities remain unchanged.
+
+### Before
+
+```html
+<flag class="2x1 philippines"></flag>
+```
+
+### After
+
+```html
+<flag class="long philippines"></flag>
+```
+
+The default npm import remains unchanged:
+
+```javascript
+import 'cubewrld';
+```
+
+Legacy shape classes and stylesheet paths are no longer supported.
 
 ## Basic Usage
 
@@ -95,8 +131,8 @@ CubeWrld uses a simple class-based syntax to display SVG flags.
 ### HTML
 
 ```html
-<flag class="2x1 philippines"></flag>
-<flag class="3x2 france"></flag>
+<flag class="long philippines"></flag>
+<flag class="rect france"></flag>
 <flag class="square switzerland"></flag>
 <flag class="circle japan"></flag>
 ```
@@ -111,8 +147,8 @@ import 'cubewrld';
 function App() {
   return (
     <div>
-      <flag className="2x1 philippines" />
-      <flag className="3x2 france" />
+      <flag className="long philippines" />
+      <flag className="rect france" />
       <flag className="square switzerland" />
       <flag className="circle japan" />
     </div>
@@ -135,7 +171,7 @@ export default App;
 Use hyphens for country names containing multiple words.
 
 ```html
-<flag class="2x1 united-states"></flag>
+<flag class="long united-states"></flag>
 <flag class="circle south-korea"></flag>
 ```
 
@@ -151,7 +187,7 @@ meaningful information.
 
 ```html
 <flag
-  class="2x1 philippines"
+  class="long philippines"
   role="img"
   aria-label="Flag of the Philippines"
 ></flag>
@@ -163,7 +199,7 @@ Use `aria-hidden="true"` when a flag is purely decorative
 or its meaning is already provided by accompanying text.
 
 ```html
-<flag class="3x2 france" aria-hidden="true"></flag>
+<flag class="rect france" aria-hidden="true"></flag>
 <span>France</span>
 ```
 
@@ -186,16 +222,16 @@ layouts and design requirements.
 
 | Class | Shape | Aspect Ratio | SVG ViewBox |
 | --- | --- | --- | --- |
-| `2x1` | Wide rectangle | 2:1 | 1200 × 600 |
-| `3x2` | Standard rectangle | 3:2 | 900 × 600 |
+| `long` | Wide rectangle | 2:1 | 1200 × 600 |
+| `rect` | Standard rectangle | 3:2 | 900 × 600 |
 | `square` | Square | 1:1 | 600 × 600 |
 | `circle` | Circle | 1:1 | 600 × 600 |
 
 ### Examples
 
 ```html
-<flag class="2x1 france"></flag>
-<flag class="3x2 france"></flag>
+<flag class="long france"></flag>
+<flag class="rect france"></flag>
 <flag class="square france"></flag>
 <flag class="circle france"></flag>
 ```
@@ -223,15 +259,15 @@ flag dimensions while preserving their aspect ratios.
 ### Examples
 
 ```html
-<flag class="3x2 france flag-xs"></flag>
-<flag class="3x2 france flag-sm"></flag>
-<flag class="3x2 france"></flag>
-<flag class="3x2 france flag-lg"></flag>
-<flag class="3x2 france flag-xl"></flag>
-<flag class="3x2 france flag-2x"></flag>
-<flag class="3x2 france flag-3x"></flag>
-<flag class="3x2 france flag-4x"></flag>
-<flag class="3x2 france flag-5x"></flag>
+<flag class="rect france flag-xs"></flag>
+<flag class="rect france flag-sm"></flag>
+<flag class="rect france"></flag>
+<flag class="rect france flag-lg"></flag>
+<flag class="rect france flag-xl"></flag>
+<flag class="rect france flag-2x"></flag>
+<flag class="rect france flag-3x"></flag>
+<flag class="rect france flag-4x"></flag>
+<flag class="rect france flag-5x"></flag>
 ```
 
 Sizing utilities work with all four supported flag shapes.
@@ -239,11 +275,11 @@ The original aspect ratio is preserved when changing sizes.
 
 ## Supported Countries
 
-CubeWrld contains 193 national flags across four formats (2:1, 3:2, square, and circle), totaling 772 SVG assets and covering all 193 United Nations member states.
+CubeWrld contains 193 national flags across four formats (long, rect, square, and circle), totaling 772 SVG assets and covering all 193 United Nations member states.
 
 Future releases aim to expand coverage to territories, autonomous regions, and other flags across the world.
 
-Asset sources, attribution, and licensing information are documented in `svg-sources.csv` and `THIRD-PARTY-NOTICES.md`. Certain assets remain subject to licensing review.
+Asset sources, attribution, and licensing information are documented in `sources.csv` and `THIRD-PARTY-NOTICES.md`. Certain assets remain subject to licensing review.
 
 ### Country Naming Convention
 
@@ -267,8 +303,8 @@ Country identifiers follow these naming conventions:
 | South Africa | `south-africa` |
 
 ```html
-<flag class="2x1 philippines"></flag>
-<flag class="3x2 united-states"></flag>
+<flag class="long philippines"></flag>
+<flag class="rect united-states"></flag>
 <flag class="square south-korea"></flag>
 <flag class="circle new-zealand"></flag>
 ```
@@ -298,7 +334,7 @@ CubeWrld supports React and Vite using its original
 `<flag>` syntax.
 
 ```jsx
-<flag className="2x1 philippines flag-5x"></flag>
+<flag className="long philippines flag-5x"></flag>
 ```
 
 ### Known Development Warning
@@ -325,7 +361,7 @@ flag designs.
 Original authors, source URLs, copyright statuses,
 licenses, and modification details are documented in:
 
-- [SVG Sources](./svg-sources.csv)
+- [SVG Sources](./sources.csv)
 - [Third-Party Notices](./THIRD-PARTY-NOTICES.md)
 
 ## License

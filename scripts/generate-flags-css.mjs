@@ -7,6 +7,10 @@ const __dirname = path.dirname(__filename);
 const inputDir = path.resolve(__dirname, '../src/assets/optimized-flags');
 const outputDir = path.resolve(__dirname, '../library');
 const shapes = ['2x1', '3x2', 'square', 'circle'];
+const shapeAliases = {
+  '2x1': 'long',
+  '3x2': 'rect',
+};
 const cssRules = [];
 
 for (const shape of shapes) {
@@ -18,7 +22,8 @@ for (const shape of shapes) {
 
   for (const file of svgFiles) {
     const flagName = path.parse(file).name;
-    const selector = `:is(flag, .flag)[class~="${shape}"].${flagName}`;
+    const alias = shapeAliases[shape] || shape;
+    const selector = `:is(flag, .flag).${alias}.${flagName}`;
     const imagePath = `../src/assets/optimized-flags/${shape}/${file}`;
     const rule = `${selector} {
     background-image: url('${imagePath}');

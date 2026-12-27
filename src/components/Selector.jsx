@@ -4,8 +4,8 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
   const [isOpen, setOpen] = useState(false);
   const sort = useRef(null);
   const ratios = [
-    { value: '2x1', label: '2:1' },
-    { value: '3x2', label: '3:2' },
+    { value: '2x1', label: 'Long' },
+    { value: '3x2', label: 'Rect' },
     { value: 'square', label: 'Square' },
     { value: 'circle', label: 'Circle' }
   ];
