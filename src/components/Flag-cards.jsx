@@ -33,7 +33,7 @@ export default function FlagCard({ id, name, svg, ratio, type, continent }) {
       '3x2': 'rect'
     };
     const shape = shapeAliases[ratio] || ratio;
-    const html = `<flag class="${shape} ${id}"></flag>`;
+    const html = `<flag className="${shape} ${id}" />`;
 
     try {
       await navigator.clipboard.writeText(html);
@@ -55,7 +55,7 @@ export default function FlagCard({ id, name, svg, ratio, type, continent }) {
 
       <div className="flex flex-1 flex-col px-[6%] py-[4%]">
         <div className='capitalize'>
-          <h2 className="text-xl font-bold">{name}</h2>
+          <h2 className="text-xl font-medium">{name}</h2>
           <p className="text-sm text-stone-700">{type}</p>
           <p className="text-sm text-stone-600">{continent}</p>
         </div>

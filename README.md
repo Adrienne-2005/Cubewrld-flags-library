@@ -88,42 +88,6 @@ import 'cubewrld/cubewrld.css';
 Keep the `cubewrld` folder in the same directory as `cubewrld.css`
 to ensure that the SVG assets load correctly.
 
-## Migrating to v0.2.0
-
-Version 0.2.0 introduces breaking changes to flag shape
-classes and distribution file names.
-
-| Previous (v0.1.x) | Current (v0.2.0) |
-| --- | --- |
-| `2x1` | `long` |
-| `3x2` | `rect` |
-| `flags.css` | `cubewrld.css` |
-| `flags/` | `cubewrld/` |
-| `cubewrld/flags.css` | `cubewrld/cubewrld.css` |
-
-The `square` and `circle` classes, country identifiers,
-and sizing utilities remain unchanged.
-
-### Before
-
-```html
-<flag class="2x1 philippines"></flag>
-```
-
-### After
-
-```html
-<flag class="long philippines"></flag>
-```
-
-The default npm import remains unchanged:
-
-```javascript
-import 'cubewrld';
-```
-
-Legacy shape classes and stylesheet paths are no longer supported.
-
 ## Basic Usage
 
 CubeWrld uses a simple class-based syntax to display SVG flags.
@@ -131,10 +95,10 @@ CubeWrld uses a simple class-based syntax to display SVG flags.
 ### HTML
 
 ```html
-<flag class="long philippines"></flag>
-<flag class="rect france"></flag>
-<flag class="square switzerland"></flag>
-<flag class="circle japan"></flag>
+<flag class="long zambia" />
+<flag class="rect france" />
+<flag class="square switzerland" />
+<flag class="circle japan" />
 ```
 
 ### React
@@ -147,7 +111,7 @@ import 'cubewrld';
 function App() {
   return (
     <div>
-      <flag className="long philippines" />
+      <flag className="long zambia" />
       <flag className="rect france" />
       <flag className="square switzerland" />
       <flag className="circle japan" />
@@ -182,12 +146,6 @@ Self-closing flag elements are supported in vanilla HTML, JSX and TSX.
 <flag className="square nepal" />
 <flag className="rect philippines" />
 <flag className="circle japan" />
-```
-
-In standard HTML, flag elements require an explicit closing tag.
-
-```html
-<flag class="square nepal"></flag>
 ```
 
 Self-closing syntax is not supported for non-void elements in standard HTML.

@@ -29,7 +29,7 @@ export default function App() {
               No matching countries found.
             </p>
           )}
-          <div className='grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 px-[6%]'>
+          <div className='grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 px-[6%]'>
             {filteredCountries.map(country => (
               <FlagCard
                 key={country.id}
