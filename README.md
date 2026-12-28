@@ -158,6 +158,40 @@ function App() {
 export default App;
 ```
 
+### Flags with Text Content
+
+CubeWrld supports text content inside flag elements without overlapping the SVG image. The flag and its accompanying text are displayed side by side.
+
+```html
+<flag class="square bolivia">This is Bolivia!</flag>
+<flag class="rect denmark">I want to go this country!</flag>
+<flag class="circle japan">is an asian country!</flag>
+```
+
+Empty flag elements remain supported.
+
+```html
+<flag class="square nepal"></flag>
+```
+
+### Self-Closing Syntax
+
+Self-closing flag elements are supported in vanilla HTML, JSX and TSX.
+
+```jsx
+<flag className="square nepal" />
+<flag className="rect philippines" />
+<flag className="circle japan" />
+```
+
+In standard HTML, flag elements require an explicit closing tag.
+
+```html
+<flag class="square nepal"></flag>
+```
+
+Self-closing syntax is not supported for non-void elements in standard HTML.
+
 ### Class Syntax
 
 ```html
@@ -293,7 +327,7 @@ Country identifiers follow these naming conventions:
 
 | Country | Class Name |
 | --- | --- |
-| Philippines | `philippines` |
+| Indonesia | `indonesia` |
 | Japan | `japan` |
 | United States | `united-states` |
 | United Kingdom | `united-kingdom` |
@@ -303,7 +337,7 @@ Country identifiers follow these naming conventions:
 | South Africa | `south-africa` |
 
 ```html
-<flag class="long philippines"></flag>
+<flag class="long indonesia"></flag>
 <flag class="rect united-states"></flag>
 <flag class="square south-korea"></flag>
 <flag class="circle new-zealand"></flag>
