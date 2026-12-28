@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-export default function FlagCard({ id, name, svg, ratio }) {
+export default function FlagCard({ id, name, svg, ratio, type, continent }) {
   const [copied, setCopied] = useState(false);
 
   async function downloadSVG() {
@@ -48,16 +48,19 @@ export default function FlagCard({ id, name, svg, ratio }) {
   }
 
   return (
-    <div className="shadow-md rounded-2xl overflow-hidden">
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl shadow-md">
       <div className="leading-0 rounded-2xl overflow-hidden cursor-pointer">
         <img src={svg} alt={`Flag of ${name}`} loading="lazy" decoding="async" className="w-full h-auto block" width={ratio === '2x1' ? 1200 : ratio === '3x2' ? 900 : 600} height={600} />
       </div>
 
-      <div className="py-[4%] px-[6%]">
-        <h2 className="text-xl font-bold">{name}</h2>
-        <p className="text-sm text-stone-600">Country</p>
+      <div className="flex flex-1 flex-col px-[6%] py-[4%]">
+        <div className='capitalize'>
+          <h2 className="text-xl font-bold">{name}</h2>
+          <p className="text-sm text-stone-700">{type}</p>
+          <p className="text-sm text-stone-600">{continent}</p>
+        </div>
 
-        <div className="flex flex-row-reverse gap-5">
+        <div className="mt-auto flex flex-row-reverse gap-5">
           <button type="button" onClick={downloadSVG} className=" cursor-pointer">
             <i className="fa-solid fa-download" />
           </button>
@@ -72,6 +75,6 @@ export default function FlagCard({ id, name, svg, ratio }) {
           </button>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

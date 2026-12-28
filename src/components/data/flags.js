@@ -20,11 +20,12 @@ const countries = entries.map(function ([path, svg]) {
     id: id,
     name: name,
     ratio: ratio,
+    type: dataCountryFlags[id]?.type || 'unknown',
     continent: dataCountryFlags[id]?.continent || 'unknown',
     svg: svg
   };
 });
-console.table(countries);
+
 countries.sort(function (a, b) {
   return a.name.localeCompare(b.name);
 });

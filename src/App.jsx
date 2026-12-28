@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import FlagCard from './components/FlagCard.jsx';
+import FlagCard from './components/Flag-cards.jsx';
 import countries from './components/data/flags.js';
 import SearchBar from './components/Search-bar.jsx';
 import Selector from './components/Selector.jsx';
@@ -16,7 +16,7 @@ export default function App() {
   return (
     <>
       <main className="">
-        <nav className='w-full sticky items-center px-[5%] py-5 flex flex-row'>
+        <nav className='z-50 w-full sticky items-center px-[5%] py-5 flex flex-row'>
           <div className='flex-1'><SearchBar search={search} setSearch={setSearch} /></div>
           <div className='flex-1'><Selector ratio={ratio} setRatio={setRatio} continent={continent} setContinent={setContinent} /></div>
         </nav>
@@ -35,6 +35,8 @@ export default function App() {
                 key={country.id}
                 id={country.id}
                 name={country.name}
+                type={country.type}
+                continent={country.continent}
                 svg={country.svg}
                 ratio={country.ratio}
               />

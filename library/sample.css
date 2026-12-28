@@ -1,0 +1,71 @@
+:is(flag, .flag) {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+}
+
+:is(flag, .flag)::before {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  height: 1em;
+  width: auto;
+  aspect-ratio: 3 / 2;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+:is(flag, .flag):not(:empty) {
+  gap: 0.35em;
+}
+
+:is(flag, .flag).long::before {
+  aspect-ratio: 2 / 1;
+}
+
+:is(flag, .flag).rect::before {
+  aspect-ratio: 3 / 2;
+}
+
+:is(flag, .flag).square::before,
+:is(flag, .flag).circle::before {
+  aspect-ratio: 1 / 1;
+}
+
+:is(flag, .flag).circle::before {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+:is(flag, .flag).flag-xs {
+  font-size: 0.75em;
+}
+
+:is(flag, .flag).flag-sm {
+  font-size: 0.875em;
+}
+
+:is(flag, .flag).flag-lg {
+  font-size: 1.25em;
+}
+
+:is(flag, .flag).flag-xl {
+  font-size: 1.5em;
+}
+
+:is(flag, .flag).flag-2x {
+  font-size: 2em;
+}
+
+:is(flag, .flag).flag-3x {
+  font-size: 3em;
+}
+
+:is(flag, .flag).flag-4x {
+  font-size: 4em;
+}
+
+:is(flag, .flag).flag-5x {
+  font-size: 5em;
+}

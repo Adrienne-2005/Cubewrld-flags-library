@@ -23,7 +23,7 @@ for (const shape of shapes) {
   for (const file of svgFiles) {
     const flagName = path.parse(file).name;
     const alias = shapeAliases[shape] || shape;
-    const selector = `:is(flag, .flag).${alias}.${flagName}`;
+    const selector = `:is(flag, .flag).${alias}.${flagName}::before`;
     const imagePath = `../src/assets/optimized-flags/${shape}/${file}`;
     const rule = `${selector} {
     background-image: url('${imagePath}');

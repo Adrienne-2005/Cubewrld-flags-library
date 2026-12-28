@@ -20,11 +20,11 @@ const dataCountryFlags = {
     type: 'country',
   },
   'antigua-and-barbuda': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'argentina': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'armenia': {
@@ -44,7 +44,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'bahamas': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'bahrain': {
@@ -56,7 +56,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'barbados': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'belarus': {
@@ -68,7 +68,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'belize': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'benin': {
@@ -80,7 +80,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'bolivia': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'bosnia-and-herzegovina': {
@@ -92,7 +92,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'brazil': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'brunei-darussalam': {
@@ -120,7 +120,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'canada': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'cape-verde': {
@@ -136,7 +136,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'chile': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'china': {
@@ -144,7 +144,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'colombia': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'comoros': {
@@ -152,7 +152,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'costa-rica': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'croatia': {
@@ -160,7 +160,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'cuba': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'cyprus': {
@@ -184,11 +184,11 @@ const dataCountryFlags = {
     type: 'country',
   },
   'dominica': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'dominican-republic': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'east-timor': {
@@ -196,7 +196,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'ecuador': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'egypt': {
@@ -204,7 +204,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'el-salvador': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'equatorial-guinea': {
@@ -264,11 +264,11 @@ const dataCountryFlags = {
     type: 'country',
   },
   'grenada': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'guatemala': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'guinea': {
@@ -280,15 +280,15 @@ const dataCountryFlags = {
     type: 'country',
   },
   'guyana': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'haiti': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'honduras': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'hungary': {
@@ -332,7 +332,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'jamaica': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'japan': {
@@ -436,7 +436,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'mexico': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'micronesia': {
@@ -492,7 +492,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'nicaragua': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'niger': {
@@ -503,11 +503,11 @@ const dataCountryFlags = {
     continent: 'africa',
     type: 'country',
   },
-  'north-korea': {
+  'north korea': {
     continent: 'asia',
     type: 'country',
   },
-  'north-macedonia': {
+  'north macedonia': {
     continent: 'europe',
     type: 'country',
   },
@@ -528,7 +528,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'panama': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'papua-new-guinea': {
@@ -536,11 +536,11 @@ const dataCountryFlags = {
     type: 'country',
   },
   'paraguay': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'peru': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'philippines': {
@@ -576,15 +576,15 @@ const dataCountryFlags = {
     type: 'country',
   },
   'saint-kitts-and-nevis': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'saint-lucia': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'saint-vincent-and-the-grenadines': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'samoa': {
@@ -639,15 +639,15 @@ const dataCountryFlags = {
     continent: 'africa',
     type: 'country',
   },
-  'south-africa': {
+  'south africa': {
     continent: 'africa',
     type: 'country',
   },
-  'south-korea': {
+  'south korea': {
     continent: 'asia',
     type: 'country',
   },
-  'south-sudan': {
+  'south sudan': {
     continent: 'africa',
     type: 'country',
   },
@@ -664,7 +664,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'suriname': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'sweden': {
@@ -700,7 +700,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'trinidad-and-tobago': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'tunisia': {
@@ -736,11 +736,11 @@ const dataCountryFlags = {
     type: 'country',
   },
   'united-states': {
-    continent: 'north-america',
+    continent: 'north america',
     type: 'country',
   },
   'uruguay': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'uzbekistan': {
@@ -752,7 +752,7 @@ const dataCountryFlags = {
     type: 'country',
   },
   'venezuela': {
-    continent: 'south-america',
+    continent: 'south america',
     type: 'country',
   },
   'vietnam': {

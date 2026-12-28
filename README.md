@@ -227,7 +227,7 @@ layouts and design requirements.
 | `square` | Square | 1:1 | 600 × 600 |
 | `circle` | Circle | 1:1 | 600 × 600 |
 
-### Examples
+### Flag Shape Examples
 
 ```html
 <flag class="long france"></flag>
@@ -256,7 +256,7 @@ flag dimensions while preserving their aspect ratios.
 | `flag-4x` | Quadruple | 4em |
 | `flag-5x` | Quintuple | 5em |
 
-### Examples
+### Flag Size Examples
 
 ```html
 <flag class="rect france flag-xs"></flag>
@@ -289,7 +289,7 @@ Country identifiers follow these naming conventions:
 - Hyphens instead of spaces.
 - Full country names rather than ISO country codes.
 
-### Examples
+### Country Name Examples
 
 | Country | Class Name |
 | --- | --- |
