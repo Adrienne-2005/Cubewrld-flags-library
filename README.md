@@ -153,7 +153,7 @@ Self-closing syntax is not supported for non-void elements in standard HTML.
 ### Class Syntax
 
 ```html
-<flag class="[shape] [country-name] [size]"></flag>
+<flag class="[shape] [country-name] [size]" />
 ```
 
 - `shape`: Determines the flag's shape or aspect ratio.
@@ -163,8 +163,8 @@ Self-closing syntax is not supported for non-void elements in standard HTML.
 Use hyphens for country names containing multiple words.
 
 ```html
-<flag class="long united-states"></flag>
-<flag class="circle south-korea"></flag>
+<flag class="long united-states" />
+<flag class="circle south-korea" />
 ```
 
 ## Accessibility
@@ -191,7 +191,7 @@ Use `aria-hidden="true"` when a flag is purely decorative
 or its meaning is already provided by accompanying text.
 
 ```html
-<flag class="rect france" aria-hidden="true"></flag>
+<flag class="rect france" aria-hidden="true" />
 <span>France</span>
 ```
 
@@ -222,10 +222,10 @@ layouts and design requirements.
 ### Flag Shape Examples
 
 ```html
-<flag class="long france"></flag>
-<flag class="rect france"></flag>
-<flag class="square france"></flag>
-<flag class="circle france"></flag>
+<flag class="long france" />
+<flag class="rect france" />
+<flag class="square france" />
+<flag class="circle france" />
 ```
 
 Each shape uses a dedicated SVG asset instead of stretching
@@ -251,15 +251,15 @@ flag dimensions while preserving their aspect ratios.
 ### Flag Size Examples
 
 ```html
-<flag class="rect france flag-xs"></flag>
-<flag class="rect france flag-sm"></flag>
-<flag class="rect france"></flag>
-<flag class="rect france flag-lg"></flag>
-<flag class="rect france flag-xl"></flag>
-<flag class="rect france flag-2x"></flag>
-<flag class="rect france flag-3x"></flag>
-<flag class="rect france flag-4x"></flag>
-<flag class="rect france flag-5x"></flag>
+<flag class="rect france flag-xs" />
+<flag class="rect france flag-sm" />
+<flag class="rect france" />
+<flag class="rect france flag-lg" />
+<flag class="rect france flag-xl" />
+<flag class="rect france flag-2x" />
+<flag class="rect france flag-3x" />
+<flag class="rect france flag-4x" />
+<flag class="rect france flag-5x" />
 ```
 
 Sizing utilities work with all four supported flag shapes.
@@ -295,10 +295,10 @@ Country identifiers follow these naming conventions:
 | South Africa | `south-africa` |
 
 ```html
-<flag class="long indonesia"></flag>
-<flag class="rect united-states"></flag>
-<flag class="square south-korea"></flag>
-<flag class="circle new-zealand"></flag>
+<flag class="long indonesia" />
+<flag class="rect united-states" />
+<flag class="square south-korea" />
+<flag class="circle new-zealand" />
 ```
 
 Country identifiers can be combined with any supported
@@ -326,7 +326,7 @@ CubeWrld supports React and Vite using its original
 `<flag>` syntax.
 
 ```jsx
-<flag className="long philippines flag-5x"></flag>
+<flag className="long philippines flag-5x" />
 ```
 
 ### Known Development Warning

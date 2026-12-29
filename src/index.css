@@ -17,3 +17,27 @@
   --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
 }
+
+.dropdown-fade {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    visibility 180ms;
+}
+
+.dropdown-fade.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-fade {
+    transition: none;
+  }
+}

@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 
 export default function Selector({ ratio, setRatio, continent, setContinent }) {
-  const [isOpen, setOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
   const sort = useRef(null);
   const ratios = [
     { value: '2x1', label: 'Long' },
@@ -23,7 +23,7 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
   useEffect(function () {
     function sortClick(event) {
       if (sort.current && !sort.current.contains(event.target)) {
-        setOpen(false);
+        setOpenMenu(null);
       }
     }
 
@@ -34,13 +34,41 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
   }, []);
 
   return (
-    <div ref={sort} className=''>
-      <form action="" className="flex flex-row text-right justify-end gap-2">
+    <div ref={sort} className="flex flex-row items-center gap-2">
+      <div className="relative md:hidden h-10 shrink-0">
+        <button
+          type="button" onClick={() => setOpenMenu((prev) => prev === 'ratio' ? null : 'ratio')}
+          aria-expanded={openMenu === 'ratio'} aria-label="Flag shape"
+          className="flex items-center justify-between gap-3 h-10 w-24 border border-slate-800 rounded-sm px-3 bg-white text-slate-800"
+        >
+          {ratios.find((option) => option.value === ratio)?.label}
+          <i className={`fa-solid fa-chevron-down text-xs transition-transform duration-200 ${openMenu === 'ratio' ? 'rotate-180' : ''}`} />
+        </button>
+
+        <div className={`dropdown-fade absolute right-0 top-full mt-2 w-40 p-4 bg-white border border-slate-800 rounded-sm z-50 ${openMenu === 'ratio' ? 'is-visible' : ''}`}>
+          <h3 className="text-lg font-medium pb-3">Flag Shape</h3>
+          <div className="flex flex-col gap-3">
+            {ratios.map(function (option) {
+              return (
+                <label key={option.value} className="text-sm font-light leading-1 flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio" name="ratio" value={option.value} checked={ratio === option.value}
+                    onChange={() => {setRatio(option.value); setOpenMenu(null);}}
+                    className="size-4 shrink-0 appearance-none rounded border border-slate-800 checked:bg-slate-800"
+                  />
+                  {option.label}
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      <form className="relative flex flex-row items-center text-right justify-end gap-2">
         {ratios.map(function (option) {
           return (
-            <button
-              key={option.value} type="button" onClick={() => setRatio(option.value)}
-              className={`border rounded-md p-2 ${ratio === option.value ? 'bg-black text-white' : ''
+            <button key={option.value} type="button" onClick={() => setRatio(option.value)}
+              className={`hidden md:inline-flex border rounded-sm p-2 ${ratio === option.value ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-800'
                 }`}
             >
               {option.label}
@@ -48,31 +76,28 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
           );
         })}
 
-        <button type="button" className="border rounded-md p-2 mx-2 font-bold"
-          onClick={() => setOpen((prev) => !prev)} aria-expanded={isOpen}>
+        <button type="button" className="h-10 w-10 inline-flex items-center justify-center border rounded-sm p-2 md:mx-2 font-bold"
+          onClick={() => setOpenMenu((prev) => prev === 'continent' ? null : 'continent')} aria-expanded={openMenu === 'continent'}>
           <i className="fa-solid fa-list" />
         </button>
-        {isOpen && (
-          <div className='py-5 px-7 mt-15 justify-start absolute bg-white border rounded-md'>
-            <h3 className="text-xl font-bold text-left pb-2">Continent</h3>
+        <div className={`dropdown-fade absolute right-0 top-full mt-2 w-52 p-4 bg-white border border-slate-800 rounded-sm z-50 text-left ${openMenu === 'continent' ? 'is-visible' : ''}`}>
+          <h3 className="text-lg font-medium pb-3">Continent</h3>
+          <div className="flex flex-col gap-3">
             {continents.map(function (option) {
               return (
-                <label key={option.value} className="flex items-center gap-2">
+                <label key={option.value} className="flex flex-row items-center gap-2 w-full cursor-pointer whitespace-nowrap">
                   <input
-                    type="radio"
-                    name="continent"
-                    value={option.value}
-                    checked={continent === option.value}
-                    onChange={() => setContinent(option.value)}
-                    className='peer col-start-1 row-start-1 size-4 appearance-none rounded border-2 border-gray-400 checked:border-gray-800 checked:bg-gray-800'
+                    type="radio" name="continent" value={option.value} checked={continent === option.value}
+                    onChange={() => {setContinent(option.value); setOpenMenu(null);}}
+                    className="size-4 shrink-0 appearance-none rounded border border-slate-800 checked:bg-slate-800"
                   />
-                  {option.label}
+                  <span className='font-light leading-1'>{option.label}</span>
                 </label>
               );
             })}
           </div>
-        )}
+        </div>
       </form>
-    </div>
+    </div >
   );
 }

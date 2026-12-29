@@ -3,6 +3,7 @@ import FlagCard from './components/Flag-cards.jsx';
 import countries from './components/data/flags.js';
 import SearchBar from './components/Search-bar.jsx';
 import Selector from './components/Selector.jsx';
+import Menu from './components/menu.jsx';
 
 export default function App() {
   const [ratio, setRatio] = useState('2x1');
@@ -15,21 +16,27 @@ export default function App() {
   });
   return (
     <>
-      <main className="">
-        <nav className='z-50 w-full sticky items-center px-[5%] py-5 flex flex-row'>
-          <div className='flex-1'><SearchBar search={search} setSearch={setSearch} /></div>
-          <div className='flex-1'><Selector ratio={ratio} setRatio={setRatio} continent={continent} setContinent={setContinent} /></div>
+      <header className='z-50 w-full sticky top-0'>
+        <nav className="grid grid-cols-[minmax(0,1fr)_auto] md:flex items-center gap-2 px-[4%] md:px-[7%] py-5 bg-white border-slate-800 border">
+          <div className="grid grid-cols-[auto_minmax(0,1fr)] md:flex md:flex-1 items-center gap-2 min-w-0">
+            <div className="shrink-0"><Menu /></div>
+            <div className="min-w-0 w-full"><SearchBar search={search} setSearch={setSearch} /></div>
+          </div>
+
+          <div className="shrink-0">
+            <Selector ratio={ratio} setRatio={setRatio} continent={continent} setContinent={setContinent} />
+          </div>
         </nav>
+      </header>
 
-        <hr className='mx-[4%] text-gray-400' />
-
+      <main className="border-x border-slate-800">
         <section className='@container mx-auto py-5'>
           {filteredCountries.length === 0 && (
-            <p className="text-center text-gray-500 py-10">
+            <p className="text-center text-slate-500 py-10">
               No matching countries found.
             </p>
           )}
-          <div className='grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6 px-[6%]'>
+          <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6 gap-6 px-[8%]'>
             {filteredCountries.map(country => (
               <FlagCard
                 key={country.id}
@@ -45,6 +52,10 @@ export default function App() {
           </div>
         </section>
       </main>
+
+      <footer className='bg-slate-800 text-white bottom-0 items-end'>
+        <div>test</div>
+      </footer>
     </>
   )
 }

@@ -48,27 +48,29 @@ export default function FlagCard({ id, name, svg, ratio, type, continent }) {
   }
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl shadow-md">
-      <div className="leading-0 rounded-2xl overflow-hidden cursor-pointer">
+    <article className="flex h-full flex-col overflow-hidden rounded-xl shadow-md">
+      <div className="leading-0 rounded-xl overflow-hidden cursor-pointer">
         <img src={svg} alt={`Flag of ${name}`} loading="lazy" decoding="async" className="w-full h-auto block" width={ratio === '2x1' ? 1200 : ratio === '3x2' ? 900 : 600} height={600} />
       </div>
 
       <div className="flex flex-1 flex-col px-[6%] py-[4%]">
         <div className='capitalize'>
-          <h2 className="text-xl font-medium">{name}</h2>
-          <p className="text-sm text-stone-700">{type}</p>
-          <p className="text-sm text-stone-600">{continent}</p>
+          <h2 className="text-lg font-medium leading-tight">{name}</h2>
+          <div className='ml-1'>
+            <p className="text-xs text-slate-700">{type}</p>
+            <p className="text-xs text-slate-600">{continent}</p>
+          </div>
         </div>
 
         <div className="mt-auto flex flex-row-reverse gap-5">
           <button type="button" onClick={downloadSVG} className=" cursor-pointer">
-            <i className="fa-solid fa-download" />
+            <i className="fa-solid fa-download text-sm" />
           </button>
 
-          <button type="button" onClick={copyHTML} className="cursor-pointer relative" aria-label={copied ? 'Copied!' : 'Copy HTML'}>
+          <button type="button" onClick={copyHTML} className="cursor-pointer relative text-sm" aria-label={copied ? 'Copied!' : 'Copy HTML'}>
             <i className={copied ? 'fa-solid fa-check text-green-600' : 'fa-solid fa-code'} />
             {copied && (
-              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-black text-white text-xs px-2 py-1 rounded whitespace-nowrap">
+              <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-black text-white text-xs px-2 py-1 rounded-xs whitespace-nowrap">
                 Copied!
               </span>
             )}
