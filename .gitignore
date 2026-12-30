@@ -14,9 +14,7 @@ dist-library/
 library/*
 !library/sample.css
 *.local
-src/assets/
-package-lock.json
-public/
+src/assets/raw-flags/
 DS_Store
 commands.txt
 info.txt

@@ -8,15 +8,8 @@
   maxSize: 160rem;
 }
 
-@utility container {
-  margin-inline: auto;
-  padding-inline: 1rem;
-  max-width: 80rem;
-}
-
 @theme {
   --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 .dropdown-fade {
@@ -41,23 +34,4 @@
   .dropdown-fade {
     transition: none;
   }
-}
-
-.submenu {
-  interpolate-size: allow-keywords;
-}
-
-.submenu::details-content {
-  height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition:
-    height 250ms ease,
-    opacity 250ms ease,
-    content-visibility 250ms allow-discrete;
-}
-
-.submenu[open]::details-content {
-  height: auto;
-  opacity: 1;
 }

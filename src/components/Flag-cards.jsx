@@ -1,37 +1,21 @@
-import { useState, memo } from 'react';
+import { useState, useRef, useEffect, memo } from 'react';
+
+const shapeAliases = {
+  '2x1': 'long',
+  '3x2': 'rect',
+};
 
 function FlagCard({ id, name, svg, ratio, type, continent }) {
   const [copied, setCopied] = useState(false);
+  const copyTimer = useRef(null);
 
-  async function downloadSVG() {
-    try {
-      const response = await fetch(svg);
-
-      if (!response.ok) {
-        throw new Error('Failed to fetch SVG');
-      }
-
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement('a');
-
-      link.href = url;
-      link.download = `${id}.svg`;
-      link.click();
-
-      setTimeout(function () {
-        URL.revokeObjectURL(url);
-      }, 1000);
-    } catch (error) {
-      console.error('Failed to download SVG:', error);
-    }
-  }
+  useEffect(function () {
+    return function () {
+      clearTimeout(copyTimer.current);
+    };
+  }, []);
 
   async function copyHTML() {
-    const shapeAliases = {
-      '2x1': 'long',
-      '3x2': 'rect'
-    };
     const shape = shapeAliases[ratio] || ratio;
     const html = `<flag className="${shape} ${id}" />`;
 
@@ -39,9 +23,11 @@ function FlagCard({ id, name, svg, ratio, type, continent }) {
       await navigator.clipboard.writeText(html);
       setCopied(true);
 
-      setTimeout(function () {
+      clearTimeout(copyTimer.current);
+      copyTimer.current = setTimeout(function () {
         setCopied(false);
       }, 2000);
+
     } catch (error) {
       console.error('Failed to copy HTML:', error);
     }
@@ -63,12 +49,14 @@ function FlagCard({ id, name, svg, ratio, type, continent }) {
         </div>
 
         <div className="mt-auto flex flex-row-reverse gap-5">
-          <button type="button" onClick={downloadSVG} className=" cursor-pointer">
-            <i className="fa-solid fa-download text-sm" />
-          </button>
+          <a href={svg} download={`${id}.svg`} className="cursor-pointer" aria-label={`Download ${name} flag`}>
+            <i className="fa-solid fa-download text-sm" aria-hidden="true" />
+          </a>
 
-          <button type="button" onClick={copyHTML} className="cursor-pointer relative text-sm" aria-label={copied ? 'Copied!' : 'Copy HTML'}>
-            <i className={copied ? 'fa-solid fa-check text-green-600' : 'fa-solid fa-code'} />
+          <button type="button" onClick={copyHTML} className="cursor-pointer relative text-sm" aria-label={`Copy ${name} flag HTML`}>
+            <i className={copied ? 'fa-solid fa-check text-green-600' : 'fa-solid fa-code'} aria-hidden="true" />
+            <span role="status" className="sr-only">{copied ? 'Copied!' : ''}</span>
+
             {copied && (
               <span className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 bg-black text-white text-xs px-2 py-1 rounded-xs whitespace-nowrap">
                 Copied!

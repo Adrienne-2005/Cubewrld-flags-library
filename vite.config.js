@@ -5,6 +5,21 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [
     react(),
-    tailwindcss()
+    tailwindcss(),
+    {
+      name: 'react-devtools',
+      apply: 'serve',
+      transformIndexHtml() {
+        return [
+          {
+            tag: 'script',
+            attrs: {
+              src: 'http://localhost:8097'
+            },
+            injectTo: 'head-prepend'
+          }
+        ];
+      }
+    }
   ],
 })

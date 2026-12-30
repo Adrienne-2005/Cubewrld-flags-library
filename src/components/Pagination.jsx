@@ -1,3 +1,5 @@
+
+
 export default function Pagination({ currentPage, totalPages, setCurrentPage }) {
   if (totalPages <= 1) return null;
   const pages = [];
@@ -16,14 +18,14 @@ export default function Pagination({ currentPage, totalPages, setCurrentPage }) 
         type="button" aria-label="Previous page" disabled={currentPage === 1} onClick={() => setCurrentPage(currentPage - 1)}
         className="size-10 border border-slate-800 rounded-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        <i className="fa-solid fa-chevron-left" />
+        <i className="fa-solid fa-chevron-left" aria-hidden="true"/>
       </button>
 
       {pages.map((page, index) => (
         page === '...' ? (<span key={`ellipsis-${index}`} className="px-1">...</span>) :
           (
             <button
-              key={page} type="button" onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? 'page' : undefined}
+              key={page} type="button" onClick={() => setCurrentPage(page)} aria-current={currentPage === page ? 'page' : undefined} aria-label={`Page ${page}`}
               className={`size-10 shrink-0 border border-slate-800 rounded-sm cursor-pointer ${currentPage === page ? 'bg-slate-800 text-white' : 'bg-white text-slate-800'}`}
             >
               {page}
@@ -35,7 +37,7 @@ export default function Pagination({ currentPage, totalPages, setCurrentPage }) 
         type="button" aria-label="Next page" disabled={currentPage === totalPages} onClick={() => setCurrentPage(currentPage + 1)}
         className="size-10 border border-slate-800 rounded-sm cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
       >
-        <i className="fa-solid fa-chevron-right" />
+        <i className="fa-solid fa-chevron-right" aria-hidden="true"/>
       </button>
     </nav>
   );

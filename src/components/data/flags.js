@@ -7,22 +7,22 @@ const flags = import.meta.glob('../../assets/optimized-flags/*/*.svg', {
 });
 
 const entries = Object.entries(flags);
-
 const countries = entries.map(function ([path, svg]) {
-  const id = path.split('/').pop().replace('.svg', '');
-  const ratio = path.split('/').at(-2);
-
+  const pathParts = path.split('/');
+  const id = pathParts.at(-1).replace('.svg', '');
+  const ratio = pathParts.at(-2);
+  const metadata = dataCountryFlags[id];
   const name = id.replace(/[-_]/g, ' ').replace(/\b\w/g, function (char) {
     return char.toUpperCase();
   });
 
   return {
-    id: id,
-    name: name,
-    ratio: ratio,
-    type: dataCountryFlags[id]?.type || 'unknown',
-    continent: dataCountryFlags[id]?.continent || 'unknown',
-    svg: svg
+    id,
+    name,
+    ratio,
+    type: metadata?.type || 'unknown',
+    continent: metadata?.continent || 'unknown',
+    svg
   };
 });
 

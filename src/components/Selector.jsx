@@ -1,35 +1,46 @@
 import { useState, useRef, useEffect } from 'react';
 
+const ratios = [
+  { value: '2x1', label: 'Long' },
+  { value: '3x2', label: 'Rect' },
+  { value: 'square', label: 'Square' },
+  { value: 'circle', label: 'Circle' }
+];
+
+const continents = [
+  { value: 'all', label: 'All continents' },
+  { value: 'africa', label: 'Africa' },
+  { value: 'asia', label: 'Asia' },
+  { value: 'europe', label: 'Europe' },
+  { value: 'north america', label: 'North America' },
+  { value: 'south america', label: 'South America' },
+  { value: 'oceania', label: 'Oceania' },
+  { value: 'antarctica', label: 'Antarctica' }
+];
+
 export default function Selector({ ratio, setRatio, continent, setContinent }) {
   const [openMenu, setOpenMenu] = useState(null);
   const sort = useRef(null);
-  const ratios = [
-    { value: '2x1', label: 'Long' },
-    { value: '3x2', label: 'Rect' },
-    { value: 'square', label: 'Square' },
-    { value: 'circle', label: 'Circle' }
-  ];
-  const continents = [
-    { value: 'all', label: 'All continents' },
-    { value: 'africa', label: 'Africa' },
-    { value: 'asia', label: 'Asia' },
-    { value: 'europe', label: 'Europe' },
-    { value: 'north america', label: 'North America' },
-    { value: 'south america', label: 'South America' },
-    { value: 'oceania', label: 'Oceania' },
-    { value: 'antarctica', label: 'Antarctica' }
-  ];
 
   useEffect(function () {
-    function sortClick(event) {
+    function click(event) {
       if (sort.current && !sort.current.contains(event.target)) {
         setOpenMenu(null);
       }
     }
 
-    document.addEventListener('mousedown', sortClick);
+    function esc(event) {
+      if (event.key === 'Escape') {
+        setOpenMenu(null);
+      }
+    }
+
+    document.addEventListener('mousedown', click);
+    document.addEventListener('keydown', esc);
+
     return function () {
-      document.removeEventListener("mousedown", sortClick);
+      document.removeEventListener('mousedown', click);
+      document.removeEventListener('keydown', esc);
     };
   }, []);
 
@@ -64,22 +75,26 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
         </div>
       </div>
 
-      <form className="relative flex flex-row items-center text-right justify-end gap-2">
+      <div className="relative flex flex-row items-center text-right justify-end gap-2">
         {ratios.map(function (option) {
           return (
-            <button key={option.value} type="button" onClick={() => setRatio(option.value)}
-              className={`hidden md:inline-flex border rounded-sm p-2 ${ratio === option.value ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-800'
-                }`}
+            <button
+              key={option.value} type="button" onClick={() => setRatio(option.value)} aria-pressed={ratio === option.value}
+              className={`hidden md:inline-flex border rounded-sm p-2 ${ratio === option.value ? 'bg-slate-800 text-white border-slate-800' : 'bg-white text-slate-800'}`}
             >
               {option.label}
             </button>
           );
         })}
 
-        <button type="button" className="h-10 w-10 inline-flex items-center justify-center border rounded-sm p-2 md:mx-2 font-bold"
-          onClick={() => setOpenMenu((prev) => prev === 'continent' ? null : 'continent')} aria-expanded={openMenu === 'continent'}>
+        <button
+          type="button" className="h-10 w-10 inline-flex items-center justify-center border rounded-sm p-2 md:mx-2 font-bold"
+          onClick={() => setOpenMenu((prev) => prev === 'continent' ? null : 'continent')}
+          aria-expanded={openMenu === 'continent'} aria-label="Filter by continent"
+        >
           <i className="fa-solid fa-list" />
         </button>
+
         <div className={`dropdown-fade absolute right-0 top-full mt-2 w-52 p-4 bg-white border border-slate-800 rounded-sm z-50 text-left ${openMenu === 'continent' ? 'is-visible' : ''}`}>
           <h3 className="text-lg font-medium pb-3">Continent</h3>
           <div className="flex flex-col gap-3">
@@ -97,7 +112,7 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
             })}
           </div>
         </div>
-      </form>
+      </div>
     </div >
   );
 }
