@@ -1,5 +1,9 @@
 # CubeWrld
 
+[Live Demo](https://adrienne-2005.github.io/Cubewrld-flags-library/) |
+[GitHub](https://github.com/Adrienne-2005/Cubewrld-flags-library) |
+[npm](https://www.npmjs.com/package/cubewrld)
+
 CubeWrld is a lightweight, CSS-based SVG flag library featuring
 193 national flags in four different shapes: long, rect, square,
 and circle.
@@ -140,12 +144,15 @@ Empty flag elements remain supported.
 
 ### Self-Closing Syntax
 
-Self-closing flag elements are supported in vanilla HTML, JSX and TSX.
+CubeWrld intentionally uses self-closing flag syntax for simplicity and consistency.
+
+This syntax works in JSX and TSX and may render as intended in standard HTML. However, HTML parsers do not formally support self-closing syntax for non-void elements.
+
+Explicit closing tags are recommended when strict HTML compatibility and predictable DOM structure are required.
 
 ```jsx
 <flag className="square nepal" />
-<flag className="rect philippines" />
-<flag className="circle japan" />
+<flag className="square nepal"></flag>
 ```
 
 Self-closing syntax is not supported for non-void elements in standard HTML.
@@ -353,8 +360,8 @@ flag designs.
 Original authors, source URLs, copyright statuses,
 licenses, and modification details are documented in:
 
-- [SVG Sources](./sources.csv)
-- [Third-Party Notices](./THIRD-PARTY-NOTICES.md)
+- [SVG Sources](./licenses/sources.csv)
+- [Third-Party Notices](./licenses/THIRD-PARTY-NOTICES.md)
 
 ## License
 
