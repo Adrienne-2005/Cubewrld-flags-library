@@ -25,7 +25,16 @@ export default function Menu() {
         drawerRef.current.querySelectorAll(
           'button, a[href], input, select, textarea, summary, [tabindex]'
         )
-      ).filter(element => element.tabIndex >= 0 && element.getClientRects().length > 0 && !element.matches(':disabled'));
+      ).filter(function (element) {
+        return (
+          element.tabIndex >= 0 &&
+          element.checkVisibility({
+            contentVisibilityAuto: true,
+            visibilityProperty: true
+          }) &&
+          !element.matches(':disabled')
+        );
+      });
 
       const first = focusableElements[0];
       const last = focusableElements[focusableElements.length - 1];
@@ -81,7 +90,7 @@ export default function Menu() {
           <details className="group/parent">
             <summary className="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden px-3 py-2 rounded-md hover:bg-slate-100 transition-colors duration-150">
               <span>Parent</span>
-              <i className="fa-solid fa-chevron-right text-xs transition-transform duration-100 motion-reduce:transition-none group-open/parent:rotate-90" aria-hidden="true"/>
+              <i className="fa-solid fa-chevron-right text-xs transition-transform duration-100 motion-reduce:transition-none group-open/parent:rotate-90" aria-hidden="true" />
             </summary>
 
             <div className="pl-5 space-y-1 pt-1 group-open/parent:animate-fade-down animate-duration-100 animate-ease-out motion-reduce:animate-none">
@@ -91,7 +100,7 @@ export default function Menu() {
               <details className="group/nested">
                 <summary className="flex items-center justify-between cursor-pointer list-none [&::-webkit-details-marker]:hidden px-3 py-2 rounded-md hover:bg-slate-100">
                   <span>Parent</span>
-                  <i className="fa-solid fa-chevron-right text-xs transition-transform duration-100 motion-reduce:transition-none group-open/nested:rotate-90" aria-hidden="true"/>
+                  <i className="fa-solid fa-chevron-right text-xs transition-transform duration-100 motion-reduce:transition-none group-open/nested:rotate-90" aria-hidden="true" />
                 </summary>
 
                 <div className="pl-4 space-y-1 group-open/nested:animate-fade-down animate-duration-100 animate-ease-out motion-reduce:animate-none">

@@ -16,10 +16,13 @@ library/*
 *.local
 src/assets/raw-flags/
 DS_Store
-commands.txt
-info.txt
+notes/
 archive/
 license/archive/
+/coverage/
+/test-results/
+/playwright-report/
+/playwright/.cache/
 
 # Editor directories and files
 .vscode/*

@@ -503,11 +503,11 @@ const dataCountryFlags = {
     continent: 'africa',
     type: 'country',
   },
-  'north korea': {
+  'north-korea': {
     continent: 'asia',
     type: 'country',
   },
-  'north macedonia': {
+  'north-macedonia': {
     continent: 'europe',
     type: 'country',
   },
@@ -639,15 +639,15 @@ const dataCountryFlags = {
     continent: 'africa',
     type: 'country',
   },
-  'south africa': {
+  'south-africa': {
     continent: 'africa',
     type: 'country',
   },
-  'south korea': {
+  'south-korea': {
     continent: 'asia',
     type: 'country',
   },
-  'south sudan': {
+  'south-sudan': {
     continent: 'africa',
     type: 'country',
   },
