@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 
-export default function FlagCard({ id, name, svg, ratio, type, continent }) {
+function FlagCard({ id, name, svg, ratio, type, continent }) {
   const [copied, setCopied] = useState(false);
 
   async function downloadSVG() {
@@ -48,7 +48,7 @@ export default function FlagCard({ id, name, svg, ratio, type, continent }) {
   }
 
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-xl shadow-md">
+    <article className="border border-slate-800 flex h-full flex-col overflow-hidden rounded-xl shadow-md">
       <div className="leading-0 rounded-xl overflow-hidden cursor-pointer">
         <img src={svg} alt={`Flag of ${name}`} loading="lazy" decoding="async" className="w-full h-auto block" width={ratio === '2x1' ? 1200 : ratio === '3x2' ? 900 : 600} height={600} />
       </div>
@@ -80,3 +80,5 @@ export default function FlagCard({ id, name, svg, ratio, type, continent }) {
     </article>
   );
 }
+
+export default memo(FlagCard);

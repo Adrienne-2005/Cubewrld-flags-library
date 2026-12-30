@@ -1,5 +1,6 @@
 @import '@fontsource-variable/rubik';
 @import "tailwindcss";
+@plugin "tailwindcss-animated";
 
 @plugin "tailwind-clamp" {
   /* Default target width from 320px-2560px */
@@ -40,4 +41,23 @@
   .dropdown-fade {
     transition: none;
   }
+}
+
+.submenu {
+  interpolate-size: allow-keywords;
+}
+
+.submenu::details-content {
+  height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition:
+    height 250ms ease,
+    opacity 250ms ease,
+    content-visibility 250ms allow-discrete;
+}
+
+.submenu[open]::details-content {
+  height: auto;
+  opacity: 1;
 }

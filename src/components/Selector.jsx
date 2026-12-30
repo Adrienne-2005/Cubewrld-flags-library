@@ -46,14 +46,14 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
         </button>
 
         <div className={`dropdown-fade absolute right-0 top-full mt-2 w-40 p-4 bg-white border border-slate-800 rounded-sm z-50 ${openMenu === 'ratio' ? 'is-visible' : ''}`}>
-          <h3 className="text-lg font-medium pb-3">Flag Shape</h3>
+          <h3 className="text-lg font-medium pb-3">Shapes</h3>
           <div className="flex flex-col gap-3">
             {ratios.map(function (option) {
               return (
                 <label key={option.value} className="text-sm font-light leading-1 flex items-center gap-2 cursor-pointer">
                   <input
                     type="radio" name="ratio" value={option.value} checked={ratio === option.value}
-                    onChange={() => {setRatio(option.value); setOpenMenu(null);}}
+                    onChange={() => { setRatio(option.value); setOpenMenu(null); }}
                     className="size-4 shrink-0 appearance-none rounded border border-slate-800 checked:bg-slate-800"
                   />
                   {option.label}
@@ -88,7 +88,7 @@ export default function Selector({ ratio, setRatio, continent, setContinent }) {
                 <label key={option.value} className="flex flex-row items-center gap-2 w-full cursor-pointer whitespace-nowrap">
                   <input
                     type="radio" name="continent" value={option.value} checked={continent === option.value}
-                    onChange={() => {setContinent(option.value); setOpenMenu(null);}}
+                    onChange={() => { setContinent(option.value); setOpenMenu(null); }}
                     className="size-4 shrink-0 appearance-none rounded border border-slate-800 checked:bg-slate-800"
                   />
                   <span className='font-light leading-1'>{option.label}</span>
