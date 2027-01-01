@@ -40,7 +40,7 @@ function FlagImage({ svg, name, ratio, reduceMotion }) {
   );
 }
 
-function FlagCard({ id, name, svg, ratio, type, continent, onNotify }) {
+function FlagCard({ id, name, svg, ratio, continent, onNotify }) {
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef(null);
   const reduceMotion = useReducedMotion();
