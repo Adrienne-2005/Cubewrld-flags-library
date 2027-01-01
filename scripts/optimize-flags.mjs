@@ -7,6 +7,13 @@ import config from '../svgo.config.mjs';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ratio = process.argv[2] || '2x1';
+const allowedRatios = ['2x1', '3x2', 'square', 'circle'];
+
+if (!allowedRatios.includes(ratio)) {
+  console.error('Invalid ratio. Allowed values: 2x1, 3x2, square, circle.');
+  process.exit(1);
+}
+
 const inputDir = path.resolve(__dirname, `../src/assets/raw-flags/${ratio}`);
 const outputDir = path.resolve(__dirname, `../src/assets/optimized-flags/${ratio}`);
 const files = await fs.readdir(inputDir);
@@ -32,7 +39,6 @@ for (const file of htmlFiles) {
   }
 
   const svg = svgMatch[0];
-
   const result = optimize(svg, {
     ...config,
     path: filePath

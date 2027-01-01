@@ -27,6 +27,7 @@ test.describe('CubeWrld accessibility', () => {
 
   test('supports keyboard input in search', async ({ page }) => {
     await page.goto('/');
+    await page.setViewportSize({ width: 390, height: 844 });
     const search = page.getByRole('searchbox');
 
     await search.focus();

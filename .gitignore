@@ -34,3 +34,15 @@ license/archive/
 *.njsproj
 *.sln
 *.sw?
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+.npmrc
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
