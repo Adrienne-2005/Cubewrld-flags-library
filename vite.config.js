@@ -2,7 +2,6 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 import tailwindcss from '@tailwindcss/vite'
 import { resolve } from 'node:path';
-import { readFile } from 'node:fs/promises';
 
 export default defineConfig({
   base: '/Cubewrld-flags-library/',
@@ -78,39 +77,6 @@ export default defineConfig({
             injectTo: 'head-prepend'
           }
         ];
-      }
-    },
-    {
-      name: 'custom-404',
-      configureServer(server) {
-        server.middlewares.use(async function (req, res, next) {
-          const base = server.config.base;
-          const pathname = new URL(req.url, 'http://localhost').pathname;
-
-          if (
-            req.method !== 'GET' ||
-            !req.headers.accept?.includes('text/html') ||
-            [
-              '/',
-              base,
-              `${base}index.html`,
-              `${base}404.html`
-            ].includes(pathname)
-          ) {
-            return next();
-          }
-
-          try {
-            const html = await readFile(resolve('404.html'), 'utf-8');
-            const page = await server.transformIndexHtml('/404.html', html);
-
-            res.statusCode = 404;
-            res.setHeader('Content-Type', 'text/html; charset=utf-8');
-            res.end(page);
-          } catch (error) {
-            next(error);
-          }
-        });
       }
     },
     {

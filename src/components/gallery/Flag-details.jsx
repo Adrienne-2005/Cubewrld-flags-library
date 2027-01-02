@@ -16,7 +16,7 @@ export default function FlagDetails({ id, name, svg, ratio, reduceMotion }) {
             className="hidden lg:pointer-fine:block absolute inset-0 bg-white/10 backdrop-blur-[2px] opacity-0 group-hover/preview:opacity-100 group-focus-visible/preview:opacity-100 transition-opacity duration-300 motion-reduce:transition-none"
           />
           <span className="hidden lg:pointer-fine:inline-flex relative items-center justify-center gap-1 rounded-full bg-white/95 px-3 py-1.5 text-xs font-medium text-slate-800 shadow-md opacity-0 translate-y-2 transition-[opacity,translate] duration-300 group-hover/preview:opacity-100 group-hover/preview:translate-y-0 group-focus-visible/preview:opacity-100 group-focus-visible/preview:translate-y-0 motion-reduce:transition-none">
-            See more info <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
+            More info <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
           </span>
 
           <span
