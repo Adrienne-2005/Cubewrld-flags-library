@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'motion/react';
-import Dropdown from './Dropdown';
+import Dropdown from '../ui/Dropdown.jsx';
 
 const ratios = [
   { value: '2x1', label: 'Long' },

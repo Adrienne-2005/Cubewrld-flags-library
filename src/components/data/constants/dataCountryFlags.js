@@ -5,6 +5,7 @@
 // Name reference: https://www.gov.uk/government/publications/country-names/country-names-the-permanent-committee-on-geographical-names-for-british-official-use
 // Capital reference: https://unstats.un.org/unsd/GeoInfo/geonames/About.htm
 // Descriptions are original summaries; country metadata should be reviewed before publication.
+
 const dataCountryFlags = {
   'afghanistan': {
     continent: 'asia',

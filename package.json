@@ -6,6 +6,7 @@
   "scripts": {
     "optimize:flags": "node scripts/optimize-flags.mjs",
     "optimize:all": "npm run optimize:flags -- 2x1 && npm run optimize:flags -- 3x2 && npm run optimize:flags -- square && npm run optimize:flags -- circle",
+    "generate:country-index": "node scripts/generate-country-index.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",

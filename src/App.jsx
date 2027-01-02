@@ -1,11 +1,11 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import countries from './components/data/flags.js';
-import Header from './components/Header.jsx';
-import Toolbar from './components/Toolbar.jsx';
-import FlagGallery from './components/Flag-gallery.jsx';
-import Footer from './components/Footer.jsx';
-import Menu from './components/Menu.jsx';
-import Nav from './components/Nav.jsx';
+import Header from './components/layout/Header.jsx';
+import Toolbar from './components/gallery/Toolbar.jsx';
+import FlagGallery from './components/gallery/Flag-gallery.jsx';
+import Footer from './components/layout/Footer.jsx';
+import Menu from './components/layout/Menu.jsx';
+import Nav from './components/layout/Nav.jsx';
 
 function getColumns() {
   const width = window.innerWidth;
@@ -14,6 +14,13 @@ function getColumns() {
   if (width >= 768) return 3;
   return 2;
 }
+
+const rowsByColumns = {
+  2: 10,
+  3: 8,
+  4: 6,
+  5: 5,
+};
 
 export default function App() {
   const [ratio, setRatio] = useState('2x1');
@@ -25,22 +32,19 @@ export default function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuButtonRef = useRef(null);
 
-  const rowsByColumns = {
-    2: 10,
-    3: 8,
-    4: 6,
-    5: 5,
-  };
-
   const rowsPerPage = rowsByColumns[columns] ?? 5;
   const itemsPerPage = columns * rowsPerPage;
   const searchTerm = search.trim().toLowerCase();
 
-  const filteredCountries = countries.filter(function (country) {
-    return country.ratio === ratio &&
-      country.name.toLowerCase().includes(searchTerm) &&
-      (continent === 'all' || country.continent === continent);
-  });
+  const filteredCountries = useMemo(function () {
+    return countries.filter(function (country) {
+      return (
+        country.ratio === ratio &&
+        country.name.toLowerCase().includes(searchTerm) &&
+        (continent === 'all' || country.continent === continent)
+      );
+    });
+  }, [ratio, searchTerm, continent]);
 
   const totalPages = Math.ceil(filteredCountries.length / itemsPerPage);
   const activePage = Math.min(currentPage, Math.max(1, totalPages));
@@ -49,7 +53,6 @@ export default function App() {
   const paginatedCountries = filteredCountries.slice(startIndex, endIndex);
 
   function handleSearch(value) { setSearch(value); setCurrentPage(1); }
-  function handleRatio(value) { setRatio(value) }
   function handleContinent(value) { setContinent(value); setCurrentPage(1); }
   function flagPages(page) {
     if (!Number.isInteger(page) || page < 1 || page > totalPages) return;
@@ -97,7 +100,7 @@ export default function App() {
             search={search}
             setSearch={handleSearch}
             ratio={ratio}
-            setRatio={handleRatio}
+            setRatio={setRatio}
             continent={continent}
             setContinent={handleContinent}
           />

@@ -1,4 +1,4 @@
-import dataCountryFlags from './constants/dataCountryFlags.js';
+import dataCountryFlags from './constants/dataCountryIndex.json';
 
 const flags = import.meta.glob('../../assets/optimized-flags/*/*.svg', {
   query: '?url&no-inline',

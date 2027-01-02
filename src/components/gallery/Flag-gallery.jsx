@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import Notification from './Notification.jsx';
+import Notification from '../ui/Notification.jsx';
 import FlagCard from './Flag-cards.jsx';
 import Pagination from './Pagination.jsx';
 

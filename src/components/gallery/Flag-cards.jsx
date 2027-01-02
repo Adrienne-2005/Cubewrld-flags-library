@@ -1,8 +1,8 @@
 import { memo } from 'react';
 import { Download, CodeXml } from 'lucide-react';
 import { useReducedMotion } from 'motion/react';
-import ActionButton from './Action-button.jsx';
-import useActionStatus from '../hooks/useActionStatus';
+import ActionButton from '../ui/Action-button.jsx';
+import useActionStatus from '../../hooks/useActionStatus.js';
 import FlagPreview from './Flag-preview.jsx';
 
 const shapeAliases = {
@@ -107,7 +107,7 @@ function FlagCard({ id, name, svg, ratio, continent, onNotify }) {
         <div className="capitalize">
           <h2 className="text-lg font-medium leading-tight sm:text-base">{name}</h2>
           {/* <p className="text-xs text-slate-700">{type}</p> */}
-          <p className="mt-2 inline-block rounded-md bg-slate-100 px-2 py-1 text-xs text-slate-600">{continent}</p>
+          <p className="mt-2 inline-block rounded-md bg-linear-to-b from-slate-50 to-slate-200 px-2 py-1 text-xs text-slate-600">{continent}</p>
         </div>
 
         <div className="mt-auto flex flex-row-reverse items-center justify-center gap-3 pt-3">

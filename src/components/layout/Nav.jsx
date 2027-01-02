@@ -30,7 +30,7 @@ export default function Nav({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
 
         <figure className="flex min-w-0 items-center gap-2">
           <img src={`${import.meta.env.BASE_URL}nav-icon.svg`} alt="Cubewrld logo" className="w-8 h-auto shrink-0"/>
-          <p className="truncate font-semibold text-base sm:text-lg">
+          <p className="truncate font-medium text-base sm:text-lg">
             Cubewrld
             <span className="hidden sm:inline text-xs text-white bg-slate-600 font-normal ml-4 px-3 py-px rounded-full">
               v.1.0.0
