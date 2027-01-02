@@ -27,7 +27,7 @@ export default function FlagGallery({ totalFlags, paginatedCountries, startIndex
       {totalFlags > 0 && (
         <section className='px-[4%] md:px-[8%] py-5'>
           <p className='text-slate-500 font-thin'>
-            Showing {startIndex + 1}–{Math.min(endIndex, totalFlags)} of {totalFlags} flags
+            Showing {startIndex + 1} – {Math.min(endIndex, totalFlags)} of {totalFlags} flags
           </p>
         </section>
       )}

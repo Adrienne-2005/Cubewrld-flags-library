@@ -2,6 +2,7 @@ import { FaGithub } from "react-icons/fa";
 import { SiNpm } from "react-icons/si";
 import { PanelLeftOpen } from 'lucide-react';
 
+const buttonClass = 'btn h-11 min-h-0 min-w-11 rounded-lg border-slate-200 bg-slate-100 text-slate-800 shadow-none hover:bg-slate-200 hover:border-slate-300 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-slate-400';
 const navLinks = [
   {
     label: 'GitHub',
@@ -20,13 +21,9 @@ export default function Nav({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
     <nav className="sticky top-0 z-50 flex h-16 items-center justify-between gap-2 sm:gap-4 border-b border-slate-200 bg-white px-[3%]">
       <div className="flex min-w-0 items-center gap-2 sm:gap-3">
         <button
-          type="button"
-          ref={menuButtonRef}
-          onClick={() => setIsMenuOpen(true)}
-          aria-expanded={isMenuOpen}
-          aria-controls="menu-drawer"
-          aria-label="Open menu"
-          className="mr-3 inline-flex lg:hidden size-11 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-100 cursor-pointer hover:bg-slate-200 hover:text-slate-900 transition-[background-color,color,scale] duration-200 motion-safe:active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-slate-400"
+          type="button" ref={menuButtonRef} onClick={() => setIsMenuOpen(true)} aria-expanded={isMenuOpen}
+          aria-controls="menu-drawer" aria-label="Open menu"
+          className={`${buttonClass} btn-square mr-3 shrink-0 lg:hidden`}
         >
           <PanelLeftOpen className="size-5" aria-hidden="true" />
         </button>
@@ -42,16 +39,12 @@ export default function Nav({ isMenuOpen, setIsMenuOpen, menuButtonRef }) {
         </figure>
       </div>
 
-      <div className="flex shrink-0 items-center gap-4 sm:gap-3">
+      <div className="flex shrink-0 items-center gap-3 sm:gap-5">
         {navLinks.map(function ({ label, href, icon: Icon }) {
           return (
             <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={label}
-              className="inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-100 px-3 text-sm font-medium hover:bg-slate-200 hover:text-slate-900 hover:border-slate-300 transition-[background-color,border-color,color,scale] duration-200 motion-safe:active:scale-95 motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-slate-400"
+              key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label}
+              className={`${buttonClass} gap-2 px-3 text-sm font-medium`}
             >
               <Icon className="size-5 shrink-0" aria-hidden="true" />
 

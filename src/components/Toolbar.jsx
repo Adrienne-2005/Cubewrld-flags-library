@@ -9,12 +9,9 @@ export default function Toolbar({ search, setSearch, ratio, setRatio, continent,
           const nav = event.currentTarget;
           const stickyTop = parseFloat(getComputedStyle(nav.parentElement).top);
 
-          if (nav.getBoundingClientRect().top <= stickyTop + 1) return;
-
-          nav.scrollIntoView({
-            behavior: 'auto',
-            block: 'start'
-          });
+          if (nav.getBoundingClientRect().top > stickyTop + 1) {
+            nav.scrollIntoView({ behavior: 'auto', block: 'start' });
+          }
         }}
       >
         <div className="min-w-0 w-full">
@@ -22,12 +19,7 @@ export default function Toolbar({ search, setSearch, ratio, setRatio, continent,
         </div>
 
         <div className="shrink-0 justify-self-end">
-          <Selector
-            ratio={ratio}
-            setRatio={setRatio}
-            continent={continent}
-            setContinent={setContinent}
-          />
+          <Selector ratio={ratio} setRatio={setRatio} continent={continent} setContinent={setContinent} />
         </div>
       </nav>
     </section>

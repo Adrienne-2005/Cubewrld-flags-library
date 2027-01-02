@@ -2,18 +2,9 @@ import { CircleCheck, CircleX, Info, X } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 
 const variants = {
-  success: {
-    icon: CircleCheck,
-    style: 'bg-emerald-100 border-emerald-200 text-emerald-800'
-  },
-  error: {
-    icon: CircleX,
-    style: 'bg-red-100 border-red-200 text-red-800'
-  },
-  info: {
-    icon: Info,
-    style: 'bg-sky-100 border-sky-200 text-sky-800'
-  }
+  success: { icon: CircleCheck, style: 'bg-emerald-100 border-emerald-200 text-emerald-800' },
+  error: { icon: CircleX, style: 'bg-red-100 border-red-200 text-red-800' },
+  info: { icon: Info, style: 'bg-sky-100 border-sky-200 text-sky-800' }
 };
 
 export default function Notification({ notice, onClose }) {

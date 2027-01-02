@@ -42,20 +42,16 @@ export default function Footer() {
           </div>
         </div>
 
-        {footerInfo.map(function (section) {
-          return (
-            <div key={section.id} className='space-y-4 md:justify-self-center text-left'>
-              <h3 className='font-semibold'>{section.header}</h3>
-              <ul className='space-y-3 text-sm text-slate-400'>
-                {section.items.map(function (item) {
-                  return (
-                    <li key={item} className="cursor-pointer">{item}</li>
-                  )
-                })}
-              </ul>
-            </div>
-          )
-        })}
+        {footerInfo.map(section => (
+          <div key={section.id} className="space-y-4 md:justify-self-center text-left">
+            <h3 className="font-semibold">{section.header}</h3>
+            <ul className="space-y-3 text-sm text-slate-400">
+              {section.items.map(item => (
+                <li key={item} className="cursor-pointer">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       <div className='border-t border-slate-700 mt-10 pt-6 flex flex-col sm:flex-row justify-between gap-3 text-sm text-slate-400'>

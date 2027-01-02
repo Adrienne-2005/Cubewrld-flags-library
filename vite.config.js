@@ -7,12 +7,31 @@ import { readFile } from 'node:fs/promises';
 export default defineConfig({
   base: '/Cubewrld-flags-library/',
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         main: resolve('index.html'),
         error: resolve('404.html'),
-      }
-    }
+      },
+      output: {
+        codeSplitting: {
+          includeDependenciesRecursively: false,
+          groups: [
+            {
+              name: 'react-vendor',
+              test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/,
+            },
+            {
+              name: 'motion-vendor',
+              test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/,
+            },
+            {
+              name: 'radix-vendor',
+              test: /node_modules[\\/](radix-ui|@radix-ui)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },
   test: {
     environment: 'jsdom',
@@ -23,6 +42,12 @@ export default defineConfig({
       reporter: ['text', 'html'],
       include: ['src/**/*.{js,jsx}'],
       exclude: ['src/tests/**'],
+    },
+  },
+  server: {
+    allowedHosts: ['.ngrok-free.app', '.ngrok-free.dev', '.ngrok.app'],
+    hmr: {
+      clientPort: 443,
     },
   },
   plugins: [

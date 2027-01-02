@@ -7,18 +7,15 @@ const navigation = [
     items: [
       { label: 'Introduction' },
       { label: 'Installation' },
-      { label: 'Basic usage' },
-      { label: 'Customization' },
     ]
   },
   {
     title: 'Explore',
     items: [
-      { label: 'All flags' },
-      { label: 'Long flags' },
-      { label: 'Rect flags' },
-      { label: 'Square flags' },
-      { label: 'Circle flags' },
+      { label: 'Browse flags' },
+      { label: 'Flag ratio' },
+      { label: 'Types of flags' },
+      { label: 'Custom sizing' },
     ]
   },
   {
