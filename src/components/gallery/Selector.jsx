@@ -1,12 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 import Dropdown from '../ui/Dropdown.jsx';
-
-const ratios = [
-  { value: '2x1', label: 'Long' },
-  { value: '3x2', label: 'Rect' },
-  { value: 'square', label: 'Square' },
-  { value: 'circle', label: 'Circle' }
-];
+import ratios from '../data/constants/ratios.js';
 
 const continents = [
   { value: 'all', label: 'All continents' },

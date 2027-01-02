@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from 'react';
+import { Tooltip as RadixTooltip } from 'radix-ui';
 import countries from './components/data/flags.js';
 import Header from './components/layout/Header.jsx';
 import Toolbar from './components/gallery/Toolbar.jsx';
@@ -79,7 +80,7 @@ export default function App() {
     };
   }, []);
   return (
-    <>
+    <RadixTooltip.Provider delayDuration={150} disableHoverableContent>
       <Nav
         isMenuOpen={isMenuOpen}
         setIsMenuOpen={setIsMenuOpen}
@@ -118,6 +119,6 @@ export default function App() {
           <Footer />
         </div >
       </div >
-    </>
+    </RadixTooltip.Provider>
   );
 }

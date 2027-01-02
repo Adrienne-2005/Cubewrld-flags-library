@@ -24,57 +24,57 @@ export default function ActionButton({ icon: DefaultIcon, status, onClick, label
   };
 
   return (
-    <motion.button type="button" disabled={pending} aria-busy={pending} aria-label={label} onClick={onClick} className={actionButtonClass}
-      whileHover={reduceMotion || pending ? undefined : { scale: 1.12 }}
-      whileTap={reduceMotion || pending ? undefined : { scale: 0.85 }}
-      transition={{
-        type: 'spring',
-        stiffness: 400,
-        damping: 22
-      }}
-    >
-      <span className="relative inline-flex size-4 items-center justify-center">
-        <AnimatePresence initial={false} mode="wait">
-          <motion.span
-            key={status}
-            initial={{
-              opacity: 0,
-              scale: reduceMotion ? 1 : 0.5,
-              rotate: reduceMotion ? 0 : -45
-            }}
-            animate={{
-              opacity: 1,
-              scale: 1,
-              rotate: 0
-            }}
-            exit={{
-              opacity: 0,
-              scale: reduceMotion ? 1 : 0.5,
-              rotate: reduceMotion ? 0 : 45
-            }}
-            transition={{
-              duration: reduceMotion ? 0 : 0.15,
-              ease: 'easeOut'
-            }}
-            className="absolute inset-0 flex items-center justify-center"
-          >
-            <Icon
-              className={`size-4 ${colors[status]}`}
-              aria-hidden="true"
-            />
-          </motion.span>
-        </AnimatePresence>
-      </span>
-
-      <span
-        role="status"
-        aria-live={announce ? 'polite' : 'off'}
-        className="sr-only"
+    <Tooltip content={message} animationKey={status} reduceMotion={reduceMotion}>
+      <motion.button type="button" disabled={pending} aria-busy={pending} aria-label={label} onClick={onClick} className={actionButtonClass}
+        whileHover={reduceMotion || pending ? undefined : { scale: 1.12 }}
+        whileTap={reduceMotion || pending ? undefined : { scale: 0.85 }}
+        transition={{
+          type: 'spring',
+          stiffness: 400,
+          damping: 22
+        }}
       >
-        {status !== 'idle' ? message : ''}
-      </span>
+        <span className="relative inline-flex size-4 items-center justify-center">
+          <AnimatePresence initial={false} mode="wait">
+            <motion.span
+              key={status}
+              initial={{
+                opacity: 0,
+                scale: reduceMotion ? 1 : 0.5,
+                rotate: reduceMotion ? 0 : -45
+              }}
+              animate={{
+                opacity: 1,
+                scale: 1,
+                rotate: 0
+              }}
+              exit={{
+                opacity: 0,
+                scale: reduceMotion ? 1 : 0.5,
+                rotate: reduceMotion ? 0 : 45
+              }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.15,
+                ease: 'easeOut'
+              }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              <Icon
+                className={`size-4 ${colors[status]}`}
+                aria-hidden="true"
+              />
+            </motion.span>
+          </AnimatePresence>
+        </span>
 
-      <Tooltip>{message}</Tooltip>
-    </motion.button>
+        <span
+          role="status"
+          aria-live={announce ? 'polite' : 'off'}
+          className="sr-only"
+        >
+          {status !== 'idle' ? message : ''}
+        </span>
+      </motion.button>
+    </Tooltip>
   );
 }

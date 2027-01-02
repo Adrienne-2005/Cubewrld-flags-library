@@ -21,7 +21,7 @@ function FlagImage({ svg, name, ratio, reduceMotion }) {
   );
 }
 
-export default function FlagPreview({ svg, name, ratio, reduceMotion }) {
+export default function FlagPreview({ svg, name, ratio, reduceMotion, overlay = null }) {
   return (
     <div className="relative aspect-3/2 w-full">
       <motion.div
@@ -36,6 +36,7 @@ export default function FlagPreview({ svg, name, ratio, reduceMotion }) {
         <AnimatePresence initial={false}>
           <FlagImage key={ratio} svg={svg} name={name} ratio={ratio} reduceMotion={reduceMotion} />
         </AnimatePresence>
+        {overlay}
       </motion.div>
     </div>
   );
